@@ -212,7 +212,7 @@ canvas{max-width:100%}
 footer{text-align:center;padding:42px 20px;background:#1c2e4a;color:#b9c7dc;font-size:15px}
 footer strong{color:#fff;font-size:18px;letter-spacing:1.5px}
 
-@media(max-width:1100px){
+@media(max-width:1200px){
 .menu-toggle{display:block}
 .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 16px;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(31,51,84,.12);max-height:calc(100vh - 62px);overflow:auto}
 .nav-links.open{display:flex}
@@ -256,6 +256,49 @@ section{padding:62px 16px}
 .fobo-result-content{padding:22px 18px}
 }
 @media(max-width:400px){.overview-grid{grid-template-columns:1fr}}
+
+/* ===== FUTURE: chọn nghề từ tính từ ===== */
+.ft-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.ft-status{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+#ftCount{font-weight:800;color:var(--navy);font-size:17.5px}
+#ftBar{flex:1;min-width:120px;max-width:280px;height:10px;border-radius:10px;background:var(--pale);position:relative;overflow:hidden}
+#ftBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mid),var(--navy));transition:width .3s}
+#ftBar:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(38,59,90,.35)}
+.ft-stage{display:flex;flex-wrap:wrap;gap:12px}
+.ft-chip{display:inline-flex;align-items:baseline;gap:8px;max-width:100%;border:1.5px solid var(--line);background:#f7f9fc;color:var(--navy);padding:10px 18px;border-radius:999px;font:inherit;font-size:17px;cursor:pointer;transition:.2s}
+.ft-chip b{font-weight:800}
+.ft-chip small{font-size:15px;color:var(--muted)}
+.ft-chip:hover{border-color:var(--mid);background:#eef3fa;transform:translateY(-2px)}
+.ft-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(38,59,90,.28)}
+.ft-chip[aria-pressed="true"] small{color:#d3deee}
+.ft-chip:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.ft-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:22px;border-top:2px solid var(--pale)}
+.ft-row .button{padding:13px 24px;font-size:16.5px}
+.ft-row .button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.ft-row .button:disabled:hover{background:var(--blue)}
+.ft-row .button.off{opacity:.6;text-decoration:line-through}
+#ftOut{display:none;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow);animation:ftRise .5s ease}
+@keyframes ftRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#ftOut h2{font-size:21px;margin:24px 0 8px;color:var(--navy);border-left:5px solid var(--mid);padding-left:12px;line-height:1.4}
+#ftOut h2:first-child{margin-top:0}
+#ftOut ul{padding-left:24px}
+#ftOut li{margin:8px 0}
+.ft-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px;color:var(--muted);font-size:15px}
+@media(max-width:760px){
+.ft-panel{padding:20px 16px}
+.ft-chip{font-size:16px;padding:9px 15px}
+.ft-chip small{font-size:14px}
+.ft-row .button{width:auto;flex:1 1 calc(50% - 12px);padding:13px 12px}
+#ftOut{padding:22px 18px}
+#ftOut h2{font-size:19px}
+}
+.ft-top{background:linear-gradient(135deg,var(--navy),#3c5678);color:#fff;border-radius:18px;padding:30px 26px;text-align:center;margin-bottom:8px}
+.ft-top span{display:block;font-size:13.5px;letter-spacing:2.5px;font-weight:800;color:#c5d3e8}
+.ft-top strong{display:block;font-size:clamp(32px,6.5vw,54px);line-height:1.2;font-weight:900;margin:12px 0}
+.ft-top em{display:block;font-style:normal;font-size:18.5px;color:#e3eaf5;max-width:660px;margin:0 auto}
+.ft-second{display:inline-block;margin-top:20px;padding:9px 20px;border-radius:30px;background:rgba(255,255,255,.14);font-size:16.5px;color:#e3eaf5}
+.ft-second b{color:#fff}
+.ft-top+h2{margin-top:28px!important}
 </style>
 </head>
 <body>
@@ -271,6 +314,7 @@ section{padding:62px 16px}
    <li><a href="#co-so-ly-luan">Cơ sở lý luận</a></li>
    <li><a href="#ket-qua">Kết quả</a></li>
    <li><a href="#giai-phap">Giải pháp</a></li>
+   <li><a href="#chon-nghe">Gợi ý nghề</a></li>
    <li><a href="#cong-cu" class="cta">FOBO Check</a></li>
   </ul>
  </div>
@@ -539,6 +583,23 @@ section{padding:62px 16px}
  </div>
 </section>
 
+<section id="chon-nghe">
+ <div class="container">
+  <div class="section-title"><span class="section-label">FUTURE · CÔNG CỤ KHÁM PHÁ</span><h2>Gợi ý nghề phù hợp từ các tính từ của bạn</h2><p>Chọn từ 4 đến 8 tính từ mô tả bạn nhất. Kết quả chỉ mang tính tham khảo.</p></div>
+  <div class="ft-panel">
+   <div class="ft-status"><span id="ftCount">0/8 (chọn ít nhất 4)</span><div id="ftBar"><i></i></div></div>
+   <div id="ftStage" class="ft-stage"></div>
+   <div class="ft-row">
+    <button type="button" class="button" id="ftGo" disabled>Xem gợi ý</button>
+    <button type="button" class="button button-secondary" id="ftReset">Chọn lại</button>
+    <button type="button" class="button button-secondary" id="ftSfx">🔊 Hiệu ứng</button>
+    <button type="button" class="button button-secondary off" id="ftBgm">🎵 Nhạc nền</button>
+   </div>
+  </div>
+  <div id="ftOut" aria-live="polite"></div>
+ </div>
+</section>
+
 <footer><strong>FOBO TO FOCUS</strong><br>Hiểu FOBO – Vững vàng lựa chọn tương lai.<br><span>Website hỗ trợ nghiên cứu và định hướng nghề nghiệp cho học sinh.</span></footer>
 
 <script>
@@ -698,6 +759,132 @@ document.getElementById("foboForm").addEventListener("submit",e=>{
 });
 document.getElementById("resetButton").addEventListener("click",resetAssessment);
 document.getElementById("againButton").addEventListener("click",()=>{resetAssessment();document.getElementById("cong-cu").scrollIntoView({behavior:"smooth",block:"start"})});
+</script>
+<script>
+(function(){
+var JOBS=[
+{n:"Lập trình viên",f:"chia vấn đề lớn thành các bước nhỏ rồi giải từng bước",t:["Học thử một khóa Python hoặc JavaScript cơ bản khoảng 1 giờ.","Viết một chương trình nhỏ, ví dụ chia hóa đơn cho nhóm bạn."]},
+{n:"Chuyên viên phân tích dữ liệu",f:"tìm quy luật trong con số và biến nó thành quyết định",t:["Lấy bảng chi tiêu cá nhân 1 tháng và tìm khoản tăng bất thường.","Thử làm một biểu đồ đơn giản trên Excel hoặc Google Sheets."]},
+{n:"Thiết kế UX/UI",f:"đặt mình vào vị trí người dùng và làm mọi thứ dễ dùng, dễ nhìn",t:["Chọn một app bạn hay dùng, ghi 3 điểm gây khó chịu và phác lại bằng tay.","Thử Figma với một màn hình đơn giản."]},
+{n:"Giảng viên / đào tạo viên",f:"biến kiến thức phức tạp thành điều người khác hiểu được",t:["Giải thích một chủ đề bạn giỏi cho bạn bè trong 5 phút, xem họ hiểu đến đâu.","Quay thử một video hướng dẫn ngắn dưới 3 phút."]},
+{n:"Marketing / content",f:"hiểu con người quan tâm gì và kể câu chuyện khiến họ để ý",t:["Viết 3 tiêu đề khác nhau cho cùng một sản phẩm bạn thích.","Đăng thử một bài ngắn và theo dõi phản ứng trong 1 tuần."]},
+{n:"Tư vấn / tâm lý",f:"lắng nghe sâu và giúp người khác nhìn rõ chính họ",t:["Hỏi một người quen về chuyện họ đang lo và chỉ lắng nghe, không khuyên.","Đọc một chương sách nhập môn về tham vấn hoặc tâm lý học."]},
+{n:"Quản lý dự án",f:"giữ nhiều việc và nhiều người đi cùng một nhịp",t:["Lên kế hoạch cho một việc chung như chuyến đi nhóm, chia việc và mốc thời gian.","Dùng thử Trello hoặc Notion để theo dõi tiến độ trong 1 tuần."]},
+{n:"Kinh doanh / phát triển khách hàng",f:"xây quan hệ, thuyết phục bằng sự thật và dám nhận phản hồi trực tiếp",t:["Thử bán lại một món đồ cũ và ghi lại cách bạn thuyết phục.","Nhắn hỏi 3 người làm nghề này về một ngày làm việc của họ."]}
+];
+// [nghĩa, vai trò, điểm theo JOBS]
+var ADJ={
+"Creative":["sáng tạo","nghĩ ra cách làm hoặc ý tưởng mới",[1,0,3,2,3,1,0,1]],
+"Analytical":["giỏi phân tích","bóc tách dữ liệu để thấy gốc vấn đề",[2,3,1,0,1,1,1,0]],
+"Empathetic":["thấu cảm","hiểu cảm xúc và nhu cầu của người khác",[0,0,2,2,1,3,1,2]],
+"Curious":["tò mò","luôn hỏi vì sao và chủ động học điều mới",[2,2,2,2,2,1,0,1]],
+"Disciplined":["kỷ luật","giữ nhịp làm việc đều dù không ai nhắc",[2,2,0,1,0,1,3,1]],
+"Adventurous":["thích khám phá","sẵn sàng thử điều chưa ai làm",[0,0,1,0,2,0,0,3]],
+"Patient":["kiên nhẫn","đi đường dài mà không nản",[2,1,1,3,0,3,1,0]],
+"Ambitious":["tham vọng","đặt mục tiêu cao và kéo mình đi tới",[0,0,0,0,1,0,2,3]],
+"Practical":["thực tế","ưu tiên cái chạy được hơn cái hoàn hảo",[2,1,0,0,0,0,3,2]],
+"Sociable":["hòa đồng","dễ làm quen và giữ kết nối",[0,0,0,2,2,1,2,3]],
+"Detail-oriented":["tỉ mỉ","bắt được lỗi nhỏ trước khi thành lỗi lớn",[3,3,2,0,0,0,2,0]],
+"Independent":["độc lập","tự xoay xở, ít cần người dẫn",[3,2,1,0,1,0,0,1]],
+"Collaborative":["hợp tác","làm tốt khi phối hợp cùng nhóm",[1,0,2,2,2,1,3,1]],
+"Resilient":["bền bỉ","vấp ngã vẫn đứng dậy được",[0,0,0,1,0,2,2,3]],
+"Imaginative":["giàu tưởng tượng","hình dung trước điều chưa tồn tại",[0,0,3,2,3,0,0,0]],
+"Logical":["logic","suy luận chặt chẽ từng bước",[3,3,0,0,0,0,1,0]],
+"Caring":["biết quan tâm","để ý và chăm lo cho người khác",[0,0,0,3,0,3,1,0]],
+"Energetic":["nhiều năng lượng","truyền nhịp và sự hứng khởi cho cả nhóm",[0,0,0,1,2,0,1,3]],
+"Calm":["điềm tĩnh","giữ bình tĩnh khi mọi thứ rối",[1,1,0,2,0,3,3,0]],
+"Persuasive":["có sức thuyết phục","giúp người khác thấy và tin điều bạn nói",[0,0,0,1,3,0,1,3]],
+"Honest":["trung thực","nói thật và giữ lời, tạo niềm tin lâu dài",[0,1,0,1,0,2,2,3]],
+"Brave":["dũng cảm","dám nhận việc khó và nói điều cần nói",[0,0,0,0,1,1,1,3]],
+"Friendly":["thân thiện","làm người khác thấy dễ gần",[0,0,1,2,2,2,1,3]],
+"Organized":["ngăn nắp","sắp xếp việc và thông tin rõ ràng",[1,2,0,1,0,0,3,0]],
+"Flexible":["linh hoạt","thích ứng khi kế hoạch thay đổi",[0,0,1,1,2,1,3,2]],
+"Optimistic":["lạc quan","nhìn ra cơ hội và giữ tinh thần cho nhóm",[0,0,0,1,2,1,1,3]],
+"Responsible":["có trách nhiệm","nhận việc nào làm trọn việc đó",[1,1,0,1,0,1,3,1]],
+"Focused":["tập trung","đi sâu vào một việc mà không xao nhãng",[3,3,1,0,0,0,0,0]],
+"Humble":["khiêm tốn","sẵn sàng nhận góp ý và học từ người khác",[1,1,1,2,0,2,1,0]],
+"Generous":["hào phóng","sẵn lòng chia sẻ kiến thức và thời gian",[0,0,0,3,0,1,1,0]],
+"Confident":["tự tin","trình bày quan điểm rõ ràng trước đám đông",[0,0,0,1,2,0,1,3]],
+"Determined":["quyết tâm","theo đuổi mục tiêu đến cùng",[1,0,0,0,0,0,2,3]],
+"Reliable":["đáng tin cậy","khiến người khác yên tâm giao việc",[2,1,0,1,0,1,3,1]],
+"Open-minded":["cởi mở","lắng nghe góc nhìn khác mình",[0,0,2,1,2,3,1,0]]
+};
+var PAIRS=[
+["Creative","Logical","một bên mở ra ý tưởng, một bên kiểm tra xem nó có đứng vững không"],
+["Creative","Analytical","ý tưởng và số liệu có thể kiểm chứng lẫn nhau"],
+["Imaginative","Practical","bạn vừa nghĩ xa vừa biết cái gì làm được trong tuần này"],
+["Calm","Energetic","bạn có thể truyền lửa mà vẫn giữ được đầu óc tỉnh"],
+["Independent","Collaborative","bạn tự làm được nhưng biết lúc nào nên kéo người khác vào"],
+["Adventurous","Disciplined","dám thử mà vẫn có nhịp làm việc để thử có hệ thống"],
+["Empathetic","Analytical","hiểu người và hiểu số liệu là tổ hợp khá hiếm"],
+["Patient","Ambitious","kiên nhẫn đi đường dài cho một mục tiêu lớn"],
+["Humble","Confident","khiêm tốn để học, tự tin để dẫn dắt"]
+];
+var SFX={ctx:null,fx:true,bg:false,tm:null,
+init:function(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume();return this.ctx},
+tone:function(f,at,d,v,ty){var c=this.ctx;if(!c)return;var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05)},
+pick:function(n){if(!this.fx||!this.init())return;var s=[0,2,4,7,9,12,14,16][n-1]||0;this.tone(392*Math.pow(2,s/12),0,.4,.12,"triangle")},
+unpick:function(){if(!this.fx||!this.init())return;this.tone(260,0,.18,.08,"sine")},
+full:function(){if(!this.fx||!this.init())return;this.tone(200,0,.12,.1,"square");this.tone(180,.12,.12,.1,"square")},
+win:function(){if(!this.fx||!this.init())return;[523,659,784,1047].forEach(function(f,i){SFX.tone(f,i*.12,.7,.1,"sine")})},
+bgm:function(on){var c,m,self=this;this.bg=on;clearInterval(this.tm);if(!on){if(this.mg)this.mg.gain.setTargetAtTime(0,this.ctx.currentTime,.05);return}
+c=this.init();if(!c)return;m=c.createGain();m.gain.value=.55;m.connect(c.destination);this.mg=m;
+var nb=c.createBuffer(1,c.sampleRate*.2,c.sampleRate),d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+var R=[130.81,98,110,87.31],T=[[261.63,329.63,392],[392,493.88,587.33],[440,523.25,659.25],[349.23,440,523.25]],M=[[659,0,784,659,0,587,659,0],[587,0,784,0,587,494,0,587],[523,0,659,523,0,440,523,0],[523,0,698,0,523,440,0,523]];
+function o(f,t,du,v,ty){var os=c.createOscillator(),g=c.createGain();os.type=ty;os.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+du);os.connect(g);g.connect(m);os.start(t);os.stop(t+du+.05)}
+function nz(t,du,v,fq){var s=c.createBufferSource(),g=c.createGain(),h=c.createBiquadFilter();s.buffer=nb;h.type="highpass";h.frequency.value=fq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+du);s.connect(h);h.connect(g);g.connect(m);s.start(t);s.stop(t+du)}
+function play(k,t){var s=k%8,b=Math.floor(k/8)%4;
+if(s==0||s==4){var os=c.createOscillator(),g=c.createGain();os.frequency.setValueAtTime(150,t);os.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);os.connect(g);g.connect(m);os.start(t);os.stop(t+.22)}
+if(s==2||s==6)nz(t,.12,.16,1500);
+if(s%2)nz(t,.04,.06,7000);
+if(s==0||s==3||s==4||s==6)o(R[b],t,.24,.22,"triangle");
+o(T[b][[0,1,2,1,0,2,1,2][s]],t,.16,.05,"triangle");
+var f=M[b][s];if(f){o(f,t,.24,.09,"sine");o(f*2,t,.12,.02,"sine")}}
+var st=0,nx=c.currentTime+.1,D=.268;
+this.tm=setInterval(function(){while(nx<c.currentTime+.3){play(st,nx);nx+=D;st++}},80)}};
+document.getElementById("ftSfx").onclick=function(){SFX.fx=!SFX.fx;this.classList.toggle("off",!SFX.fx);if(SFX.fx)SFX.pick(3)};
+document.getElementById("ftBgm").onclick=function(){SFX.bgm(!SFX.bg);this.classList.toggle("off",!SFX.bg)};
+
+var sel=[],keys=Object.keys(ADJ).sort(function(){return Math.random()-.5});
+var stage=document.getElementById("ftStage"),go=document.getElementById("ftGo"),cnt=document.getElementById("ftCount"),out=document.getElementById("ftOut"),barFill=document.querySelector("#ftBar i");
+keys.forEach(function(a){
+ var b=document.createElement("button");b.type="button";b.className="ft-chip";b.dataset.a=a;b.setAttribute("aria-pressed","false");
+ b.innerHTML="<b>"+a+"</b><small>"+ADJ[a][0]+"</small>";
+ b.onclick=function(){
+  var i=sel.indexOf(a);
+  if(i>-1){sel.splice(i,1);SFX.unpick()}else if(sel.length<8){sel.push(a);SFX.pick(sel.length)}else{SFX.full()}
+  refresh();
+ };
+ stage.appendChild(b);
+});
+function refresh(){
+ Array.prototype.forEach.call(stage.children,function(b){b.setAttribute("aria-pressed",sel.indexOf(b.dataset.a)>-1?"true":"false")});
+ cnt.textContent=sel.length+"/8"+(sel.length<4?" (chọn ít nhất 4)":"");
+ go.disabled=sel.length<4;
+ barFill.style.width=(sel.length/8*100)+"%";
+}
+document.getElementById("ftReset").onclick=function(){SFX.unpick();sel=[];out.style.display="none";refresh()};
+go.onclick=function(){SFX.win();
+ var sc=JOBS.map(function(){return 0});
+ sel.forEach(function(a){ADJ[a][2].forEach(function(v,i){sc[i]+=v})});
+ var idx=sc.map(function(v,i){return i}).sort(function(x,y){return sc[y]-sc[x]});
+ var p=JOBS[idx[0]],s=JOBS[idx[1]],pair=null;
+ PAIRS.forEach(function(q){if(!pair&&sel.indexOf(q[0])>-1&&sel.indexOf(q[1])>-1)pair=q});
+ var h='<div class="ft-top"><span>NGHỀ PHÙ HỢP NHẤT VỚI BẠN</span><strong>'+p.n+'</strong><em>Nơi bạn cần '+p.f+'.</em><div class="ft-second">Cũng đáng tham khảo: <b>'+s.n+'</b></div></div><h2>1. Nhận xét chung</h2><p>Bộ '+sel.length+' từ <b>'+sel.join(", ")+'</b> khá ăn khớp với nghề <b>'+p.n+'</b>, nơi bạn cần '+p.f+'. Nghề <b>'+s.n+'</b> cũng đáng tham khảo thêm. Đây chỉ là gợi ý, không phải kết luận chắc chắn.</p>';
+ h+='<h2>2. Từng từ nói lên điều gì</h2><ul>';
+ sel.forEach(function(a){h+='<li><b>'+a+'</b> ('+ADJ[a][0]+'): trong công việc, bạn có thể '+ADJ[a][1]+'.</li>'});
+ h+='</ul><h2>3. Góc nhìn đặc biệt</h2><p>';
+ if(pair){h+='<b>'+pair[0]+'</b> đi cùng <b>'+pair[1]+'</b> nghe có vẻ kéo về hai hướng, nhưng thường bổ trợ nhau: '+pair[2]+'.'}
+ else{h+='Các từ bạn chọn khá cùng chiều nên hình ảnh rất nhất quán. Thử tự hỏi mặt đối lập của mình là gì, vì đó thường là phần cần cân bằng khi đi làm.'}
+ h+='</p><h2>4. Gợi ý thử sức</h2><ul><li>'+p.t[0]+'</li><li>'+p.t[1]+'</li></ul>';
+ out.innerHTML=h+'<div class="ft-meta"><span id="ftWc"></span><button type="button" class="button button-secondary" id="ftCp">Sao chép</button></div>';
+ out.style.display="block";
+ var txt=out.innerText.replace(/Sao chép/,"").trim();
+ document.getElementById("ftWc").textContent="Khoảng "+txt.split(/\s+/).length+" từ";
+ document.getElementById("ftCp").onclick=function(){try{navigator.clipboard.writeText(txt)}catch(e){}this.textContent="Đã sao chép"};
+ out.scrollIntoView({behavior:"smooth",block:"start"});
+};
+})();
 </script>
 </body>
 </html>
