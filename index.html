@@ -299,6 +299,55 @@ section{padding:62px 16px}
 .ft-second{display:inline-block;margin-top:20px;padding:9px 20px;border-radius:30px;background:rgba(255,255,255,.14);font-size:16.5px;color:#e3eaf5}
 .ft-second b{color:#fff}
 .ft-top+h2{margin-top:28px!important}
+
+.cta-box{margin-top:28px;text-align:center;padding:44px 28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#e7edf5,#f8f9fb);box-shadow:var(--shadow)}
+.cta-box h3{font-size:clamp(24px,4vw,32px);color:var(--navy);margin:8px 0 10px}
+.cta-box p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto}
+.cta-box .hero-actions{margin-top:26px}
+.back-link{display:inline-block;margin-bottom:22px;font-weight:700;font-size:16px;text-decoration:none;color:var(--blue);background:var(--pale);padding:9px 18px;border-radius:30px;transition:.2s}
+.back-link:hover{background:#d8e3f2;color:var(--navy)}
+.back-link.light{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.back-link.light:hover{background:rgba(255,255,255,.24)}
+#cong-cu,#chon-nghe{min-height:100vh}
+.foot-authors{display:inline-block;margin-top:8px;color:#fff;font-weight:700;font-size:15.5px}
+
+.ft-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.ft-tab{padding:11px 20px;border-radius:30px;border:1px solid var(--line);background:var(--pale);color:var(--blue);font-weight:700;font-size:16px;cursor:pointer;transition:.2s}
+.ft-tab.active,.ft-tab:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ft-q{border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;background:#f7f9fc;transition:.2s}
+.ft-q.done{background:#fff;border-color:var(--mid)}
+.ft-ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ft-ab input{position:absolute;opacity:0;pointer-events:none}
+.ft-ab>div{position:relative}
+.ft-opt{display:flex;gap:12px;align-items:center;min-height:70px;height:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:16.5px;line-height:1.5;color:var(--text);transition:.2s}
+.ft-opt:hover{border-color:var(--mid);background:#eef3fa}
+.ft-opt b{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--pale);color:var(--navy);display:grid;place-items:center;font-size:14px}
+.ft-ab input:checked+.ft-opt{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 18px rgba(38,59,90,.28)}
+.ft-ab input:checked+.ft-opt b{background:#fff}
+.ft-ab input:focus-visible+.ft-opt{outline:3px solid var(--mid);outline-offset:2px}
+.ft-lab{display:block;font-weight:800;color:var(--navy);margin-bottom:10px;font-size:17px}
+.ft-select{width:100%;max-width:560px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font-size:17px;background:#fff;color:var(--text)}
+.ft-top .nm{font-size:23px;font-weight:800;color:#fff;margin-bottom:10px}
+.ft-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:6px}
+.ft-job{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#f7f9fc;font-weight:700;color:var(--navy);font-size:17px;line-height:1.4}
+.ft-job.top{background:#fff;border-left:5px solid var(--navy);box-shadow:var(--shadow)}
+.ft-job small{display:block;font-weight:700;font-size:12px;letter-spacing:1px;color:var(--mid);margin-bottom:2px}
+.ft-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.ft-tags span{background:var(--pale);color:var(--blue);border-radius:30px;padding:8px 16px;font-weight:700;font-size:16px}
+.ft-dim{display:grid;grid-template-columns:150px 1fr 150px;gap:12px;align-items:center;margin:10px 0;font-size:15.5px;color:var(--muted)}
+.ft-dim .r{text-align:right}
+.ft-dim .on{color:var(--navy);font-weight:800}
+.ft-dbar{height:12px;border-radius:12px;background:#d5deeb;overflow:hidden}
+.ft-dbar i{display:block;height:100%;background:var(--navy);border-radius:12px}
+.ft-alt{margin:6px 8px 0 0;padding:8px 16px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:800;font-size:16px;cursor:pointer}
+.ft-alt:hover{background:var(--navy);color:#fff}
+@media(max-width:760px){
+.ft-ab{grid-template-columns:1fr}
+.ft-q{padding:16px 14px}
+.ft-dim{grid-template-columns:1fr;gap:4px}
+.ft-dim .r{text-align:left}
+.ft-tab{flex:1 1 100%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -553,11 +602,21 @@ section{padding:62px 16px}
    <p>Các chương trình trải nghiệm nghề nghiệp, tư vấn tuyển sinh và trao đổi với cơ sở đào tạo có thể giúp học sinh tiếp cận thông tin thực tế, tránh phụ thuộc hoàn toàn vào xu hướng trên mạng xã hội.</p>
   </div>
   <div class="solution-conclusion"><span>FOBO TO FOCUS</span><p>Website là <strong>nền tảng</strong>, Career Decision Kit là <strong>công cụ</strong>, câu lạc bộ là <strong>môi trường thực hành</strong>; nhà trường và gia đình tạo nên hệ sinh thái hỗ trợ để học sinh chuyển từ tìm kiếm liên tục sang lựa chọn có cơ sở và biết cách hành động.</p></div>
+  <div class="cta-box">
+   <span class="section-label">THỰC HÀNH NGAY</span>
+   <h3>Thử các công cụ hỗ trợ ra quyết định</h3>
+   <p>Tự đánh giá mức độ FOBO của bạn, rồi khám phá những nghề có thể phù hợp với tính cách của mình.</p>
+   <div class="hero-actions">
+    <a href="#cong-cu" class="button">Làm FOBO Check</a>
+    <a href="#chon-nghe" class="button button-ghost">Gợi ý nghề nghiệp</a>
+   </div>
+  </div>
  </div>
 </section>
 
 <section id="cong-cu">
  <div class="fobo-check-container">
+  <a href="#home" class="back-link light">← Về trang chủ</a>
   <div class="fobo-check-header"><span class="section-label">CÔNG CỤ TỰ ĐÁNH GIÁ</span><h2>FOBO Check</h2><p>13 câu hỏi · khoảng 3 phút · biết ngay mức độ FOBO của bạn</p></div>
   <div class="fobo-check-note"><strong>Trước khi bắt đầu:</strong> Hãy trả lời dựa trên cách bạn thường suy nghĩ và hành động khi lựa chọn ngành nghề. Không có câu trả lời đúng hay sai. Câu trả lời chỉ được dùng để tính điểm ngay trên trình duyệt và không được lưu lại. Công cụ không phải bài chẩn đoán tâm lý.</div>
   <div class="fobo-progress-box"><div class="fobo-progress-top"><span>Tiến độ bài đánh giá</span><span id="progressText">0/13 câu</span></div><div class="fobo-progress-track"><div class="fobo-progress-bar" id="progressBar"></div></div></div>
@@ -585,22 +644,32 @@ section{padding:62px 16px}
 
 <section id="chon-nghe">
  <div class="container">
-  <div class="section-title"><span class="section-label">FUTURE · CÔNG CỤ KHÁM PHÁ</span><h2>Gợi ý nghề phù hợp từ các tính từ của bạn</h2><p>Chọn từ 4 đến 8 tính từ mô tả bạn nhất. Kết quả chỉ mang tính tham khảo.</p></div>
+  <a href="#home" class="back-link">← Về trang chủ</a>
+  <div class="section-title"><span class="section-label">FUTURE · DỰA TRÊN MBTI</span><h2>Gợi ý nghề nghiệp theo nhóm tính cách MBTI</h2><p>Xác định nhóm MBTI của bạn, rồi xem các nghề cụ thể và ngành học thường được gợi ý cho nhóm đó.</p></div>
+  <div class="note" style="margin:0 0 24px"><strong>Lưu ý:</strong> Bài trắc nghiệm nhanh dưới đây là bản rút gọn dựa trên 4 cặp thiên hướng của MBTI, không phải bài MBTI chính thức. Nếu đã làm MBTI chính thức, hãy chọn tab “Tôi đã biết nhóm MBTI”. MBTI mô tả sở thích tự nhận chứ không đo năng lực hay dự đoán thành công nghề nghiệp, nên hãy xem kết quả như gợi ý để thu hẹp lựa chọn.</div>
   <div class="ft-panel">
-   <div class="ft-status"><span id="ftCount">0/8 (chọn ít nhất 4)</span><div id="ftBar"><i></i></div></div>
-   <div id="ftStage" class="ft-stage"></div>
-   <div class="ft-row">
-    <button type="button" class="button" id="ftGo" disabled>Xem gợi ý</button>
-    <button type="button" class="button button-secondary" id="ftReset">Chọn lại</button>
-    <button type="button" class="button button-secondary" id="ftSfx">🔊 Hiệu ứng</button>
-    <button type="button" class="button button-secondary off" id="ftBgm">🎵 Nhạc nền</button>
+   <div class="ft-tabs"><button type="button" class="ft-tab active" id="tabQuiz">Làm trắc nghiệm nhanh (20 câu)</button><button type="button" class="ft-tab" id="tabKnown">Tôi đã biết nhóm MBTI</button></div>
+   <div id="paneQuiz">
+    <div class="fobo-progress-box"><div class="fobo-progress-top"><span>Tiến độ</span><span id="ftPT">0/20 câu</span></div><div class="fobo-progress-track"><div class="fobo-progress-bar" id="ftPB"></div></div></div>
+    <div id="ftQuestions"></div>
+    <div class="ft-row">
+     <button type="button" class="button" id="ftGo" disabled>Xem kết quả</button>
+     <button type="button" class="button button-secondary" id="ftReset">Làm lại</button>
+     <button type="button" class="button button-secondary" id="ftSfx">🔊 Hiệu ứng</button>
+     <button type="button" class="button button-secondary off" id="ftBgm">🎵 Nhạc nền</button>
+    </div>
+   </div>
+   <div id="paneKnown" style="display:none">
+    <label for="ftSelect" class="ft-lab">Chọn nhóm MBTI của bạn</label>
+    <select id="ftSelect" class="ft-select"></select>
+    <div class="ft-row" style="border-top:0;margin-top:20px;padding-top:0"><button type="button" class="button" id="ftKnownGo">Xem gợi ý nghề</button></div>
    </div>
   </div>
   <div id="ftOut" aria-live="polite"></div>
  </div>
 </section>
 
-<footer><strong>FOBO TO FOCUS</strong><br>Hiểu FOBO – Vững vàng lựa chọn tương lai.<br><span>Website hỗ trợ nghiên cứu và định hướng nghề nghiệp cho học sinh.</span></footer>
+<footer><strong>FOBO TO FOCUS</strong><br>Hiểu FOBO – Vững vàng lựa chọn tương lai.<br><span>Website hỗ trợ nghiên cứu và định hướng nghề nghiệp cho học sinh.</span><br><span class="foot-authors">Tác giả: Lê Phi Hải – Nguyễn Triều An</span></footer>
 
 <script>
 const menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks");
@@ -762,64 +831,6 @@ document.getElementById("againButton").addEventListener("click",()=>{resetAssess
 </script>
 <script>
 (function(){
-var JOBS=[
-{n:"Lập trình viên",f:"chia vấn đề lớn thành các bước nhỏ rồi giải từng bước",t:["Học thử một khóa Python hoặc JavaScript cơ bản khoảng 1 giờ.","Viết một chương trình nhỏ, ví dụ chia hóa đơn cho nhóm bạn."]},
-{n:"Chuyên viên phân tích dữ liệu",f:"tìm quy luật trong con số và biến nó thành quyết định",t:["Lấy bảng chi tiêu cá nhân 1 tháng và tìm khoản tăng bất thường.","Thử làm một biểu đồ đơn giản trên Excel hoặc Google Sheets."]},
-{n:"Thiết kế UX/UI",f:"đặt mình vào vị trí người dùng và làm mọi thứ dễ dùng, dễ nhìn",t:["Chọn một app bạn hay dùng, ghi 3 điểm gây khó chịu và phác lại bằng tay.","Thử Figma với một màn hình đơn giản."]},
-{n:"Giảng viên / đào tạo viên",f:"biến kiến thức phức tạp thành điều người khác hiểu được",t:["Giải thích một chủ đề bạn giỏi cho bạn bè trong 5 phút, xem họ hiểu đến đâu.","Quay thử một video hướng dẫn ngắn dưới 3 phút."]},
-{n:"Marketing / content",f:"hiểu con người quan tâm gì và kể câu chuyện khiến họ để ý",t:["Viết 3 tiêu đề khác nhau cho cùng một sản phẩm bạn thích.","Đăng thử một bài ngắn và theo dõi phản ứng trong 1 tuần."]},
-{n:"Tư vấn / tâm lý",f:"lắng nghe sâu và giúp người khác nhìn rõ chính họ",t:["Hỏi một người quen về chuyện họ đang lo và chỉ lắng nghe, không khuyên.","Đọc một chương sách nhập môn về tham vấn hoặc tâm lý học."]},
-{n:"Quản lý dự án",f:"giữ nhiều việc và nhiều người đi cùng một nhịp",t:["Lên kế hoạch cho một việc chung như chuyến đi nhóm, chia việc và mốc thời gian.","Dùng thử Trello hoặc Notion để theo dõi tiến độ trong 1 tuần."]},
-{n:"Kinh doanh / phát triển khách hàng",f:"xây quan hệ, thuyết phục bằng sự thật và dám nhận phản hồi trực tiếp",t:["Thử bán lại một món đồ cũ và ghi lại cách bạn thuyết phục.","Nhắn hỏi 3 người làm nghề này về một ngày làm việc của họ."]}
-];
-// [nghĩa, vai trò, điểm theo JOBS]
-var ADJ={
-"Creative":["sáng tạo","nghĩ ra cách làm hoặc ý tưởng mới",[1,0,3,2,3,1,0,1]],
-"Analytical":["giỏi phân tích","bóc tách dữ liệu để thấy gốc vấn đề",[2,3,1,0,1,1,1,0]],
-"Empathetic":["thấu cảm","hiểu cảm xúc và nhu cầu của người khác",[0,0,2,2,1,3,1,2]],
-"Curious":["tò mò","luôn hỏi vì sao và chủ động học điều mới",[2,2,2,2,2,1,0,1]],
-"Disciplined":["kỷ luật","giữ nhịp làm việc đều dù không ai nhắc",[2,2,0,1,0,1,3,1]],
-"Adventurous":["thích khám phá","sẵn sàng thử điều chưa ai làm",[0,0,1,0,2,0,0,3]],
-"Patient":["kiên nhẫn","đi đường dài mà không nản",[2,1,1,3,0,3,1,0]],
-"Ambitious":["tham vọng","đặt mục tiêu cao và kéo mình đi tới",[0,0,0,0,1,0,2,3]],
-"Practical":["thực tế","ưu tiên cái chạy được hơn cái hoàn hảo",[2,1,0,0,0,0,3,2]],
-"Sociable":["hòa đồng","dễ làm quen và giữ kết nối",[0,0,0,2,2,1,2,3]],
-"Detail-oriented":["tỉ mỉ","bắt được lỗi nhỏ trước khi thành lỗi lớn",[3,3,2,0,0,0,2,0]],
-"Independent":["độc lập","tự xoay xở, ít cần người dẫn",[3,2,1,0,1,0,0,1]],
-"Collaborative":["hợp tác","làm tốt khi phối hợp cùng nhóm",[1,0,2,2,2,1,3,1]],
-"Resilient":["bền bỉ","vấp ngã vẫn đứng dậy được",[0,0,0,1,0,2,2,3]],
-"Imaginative":["giàu tưởng tượng","hình dung trước điều chưa tồn tại",[0,0,3,2,3,0,0,0]],
-"Logical":["logic","suy luận chặt chẽ từng bước",[3,3,0,0,0,0,1,0]],
-"Caring":["biết quan tâm","để ý và chăm lo cho người khác",[0,0,0,3,0,3,1,0]],
-"Energetic":["nhiều năng lượng","truyền nhịp và sự hứng khởi cho cả nhóm",[0,0,0,1,2,0,1,3]],
-"Calm":["điềm tĩnh","giữ bình tĩnh khi mọi thứ rối",[1,1,0,2,0,3,3,0]],
-"Persuasive":["có sức thuyết phục","giúp người khác thấy và tin điều bạn nói",[0,0,0,1,3,0,1,3]],
-"Honest":["trung thực","nói thật và giữ lời, tạo niềm tin lâu dài",[0,1,0,1,0,2,2,3]],
-"Brave":["dũng cảm","dám nhận việc khó và nói điều cần nói",[0,0,0,0,1,1,1,3]],
-"Friendly":["thân thiện","làm người khác thấy dễ gần",[0,0,1,2,2,2,1,3]],
-"Organized":["ngăn nắp","sắp xếp việc và thông tin rõ ràng",[1,2,0,1,0,0,3,0]],
-"Flexible":["linh hoạt","thích ứng khi kế hoạch thay đổi",[0,0,1,1,2,1,3,2]],
-"Optimistic":["lạc quan","nhìn ra cơ hội và giữ tinh thần cho nhóm",[0,0,0,1,2,1,1,3]],
-"Responsible":["có trách nhiệm","nhận việc nào làm trọn việc đó",[1,1,0,1,0,1,3,1]],
-"Focused":["tập trung","đi sâu vào một việc mà không xao nhãng",[3,3,1,0,0,0,0,0]],
-"Humble":["khiêm tốn","sẵn sàng nhận góp ý và học từ người khác",[1,1,1,2,0,2,1,0]],
-"Generous":["hào phóng","sẵn lòng chia sẻ kiến thức và thời gian",[0,0,0,3,0,1,1,0]],
-"Confident":["tự tin","trình bày quan điểm rõ ràng trước đám đông",[0,0,0,1,2,0,1,3]],
-"Determined":["quyết tâm","theo đuổi mục tiêu đến cùng",[1,0,0,0,0,0,2,3]],
-"Reliable":["đáng tin cậy","khiến người khác yên tâm giao việc",[2,1,0,1,0,1,3,1]],
-"Open-minded":["cởi mở","lắng nghe góc nhìn khác mình",[0,0,2,1,2,3,1,0]]
-};
-var PAIRS=[
-["Creative","Logical","một bên mở ra ý tưởng, một bên kiểm tra xem nó có đứng vững không"],
-["Creative","Analytical","ý tưởng và số liệu có thể kiểm chứng lẫn nhau"],
-["Imaginative","Practical","bạn vừa nghĩ xa vừa biết cái gì làm được trong tuần này"],
-["Calm","Energetic","bạn có thể truyền lửa mà vẫn giữ được đầu óc tỉnh"],
-["Independent","Collaborative","bạn tự làm được nhưng biết lúc nào nên kéo người khác vào"],
-["Adventurous","Disciplined","dám thử mà vẫn có nhịp làm việc để thử có hệ thống"],
-["Empathetic","Analytical","hiểu người và hiểu số liệu là tổ hợp khá hiếm"],
-["Patient","Ambitious","kiên nhẫn đi đường dài cho một mục tiêu lớn"],
-["Humble","Confident","khiêm tốn để học, tự tin để dẫn dắt"]
-];
 var SFX={ctx:null,fx:true,bg:false,tm:null,
 init:function(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume();return this.ctx},
 tone:function(f,at,d,v,ty){var c=this.ctx;if(!c)return;var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05)},
@@ -845,45 +856,125 @@ this.tm=setInterval(function(){while(nx<c.currentTime+.3){play(st,nx);nx+=D;st++
 document.getElementById("ftSfx").onclick=function(){SFX.fx=!SFX.fx;this.classList.toggle("off",!SFX.fx);if(SFX.fx)SFX.pick(3)};
 document.getElementById("ftBgm").onclick=function(){SFX.bgm(!SFX.bg);this.classList.toggle("off",!SFX.bg)};
 
-var sel=[],keys=Object.keys(ADJ).sort(function(){return Math.random()-.5});
-var stage=document.getElementById("ftStage"),go=document.getElementById("ftGo"),cnt=document.getElementById("ftCount"),out=document.getElementById("ftOut"),barFill=document.querySelector("#ftBar i");
-keys.forEach(function(a){
- var b=document.createElement("button");b.type="button";b.className="ft-chip";b.dataset.a=a;b.setAttribute("aria-pressed","false");
- b.innerHTML="<b>"+a+"</b><small>"+ADJ[a][0]+"</small>";
- b.onclick=function(){
-  var i=sel.indexOf(a);
-  if(i>-1){sel.splice(i,1);SFX.unpick()}else if(sel.length<8){sel.push(a);SFX.pick(sel.length)}else{SFX.full()}
-  refresh();
- };
- stage.appendChild(b);
-});
-function refresh(){
- Array.prototype.forEach.call(stage.children,function(b){b.setAttribute("aria-pressed",sel.indexOf(b.dataset.a)>-1?"true":"false")});
- cnt.textContent=sel.length+"/8"+(sel.length<4?" (chọn ít nhất 4)":"");
- go.disabled=sel.length<4;
- barFill.style.width=(sel.length/8*100)+"%";
-}
-document.getElementById("ftReset").onclick=function(){SFX.unpick();sel=[];out.style.display="none";refresh()};
-go.onclick=function(){SFX.win();
- var sc=JOBS.map(function(){return 0});
- sel.forEach(function(a){ADJ[a][2].forEach(function(v,i){sc[i]+=v})});
- var idx=sc.map(function(v,i){return i}).sort(function(x,y){return sc[y]-sc[x]});
- var p=JOBS[idx[0]],s=JOBS[idx[1]],pair=null;
- PAIRS.forEach(function(q){if(!pair&&sel.indexOf(q[0])>-1&&sel.indexOf(q[1])>-1)pair=q});
- var h='<div class="ft-top"><span>NGHỀ PHÙ HỢP NHẤT VỚI BẠN</span><strong>'+p.n+'</strong><em>Nơi bạn cần '+p.f+'.</em><div class="ft-second">Cũng đáng tham khảo: <b>'+s.n+'</b></div></div><h2>1. Nhận xét chung</h2><p>Bộ '+sel.length+' từ <b>'+sel.join(", ")+'</b> khá ăn khớp với nghề <b>'+p.n+'</b>, nơi bạn cần '+p.f+'. Nghề <b>'+s.n+'</b> cũng đáng tham khảo thêm. Đây chỉ là gợi ý, không phải kết luận chắc chắn.</p>';
- h+='<h2>2. Từng từ nói lên điều gì</h2><ul>';
- sel.forEach(function(a){h+='<li><b>'+a+'</b> ('+ADJ[a][0]+'): trong công việc, bạn có thể '+ADJ[a][1]+'.</li>'});
- h+='</ul><h2>3. Góc nhìn đặc biệt</h2><p>';
- if(pair){h+='<b>'+pair[0]+'</b> đi cùng <b>'+pair[1]+'</b> nghe có vẻ kéo về hai hướng, nhưng thường bổ trợ nhau: '+pair[2]+'.'}
- else{h+='Các từ bạn chọn khá cùng chiều nên hình ảnh rất nhất quán. Thử tự hỏi mặt đối lập của mình là gì, vì đó thường là phần cần cân bằng khi đi làm.'}
- h+='</p><h2>4. Gợi ý thử sức</h2><ul><li>'+p.t[0]+'</li><li>'+p.t[1]+'</li></ul>';
- out.innerHTML=h+'<div class="ft-meta"><span id="ftWc"></span><button type="button" class="button button-secondary" id="ftCp">Sao chép</button></div>';
- out.style.display="block";
- var txt=out.innerText.replace(/Sao chép/,"").trim();
- document.getElementById("ftWc").textContent="Khoảng "+txt.split(/\s+/).length+" từ";
- document.getElementById("ftCp").onclick=function(){try{navigator.clipboard.writeText(txt)}catch(e){}this.textContent="Đã sao chép"};
- out.scrollIntoView({behavior:"smooth",block:"start"});
+
+var T={
+INTJ:["Nhà chiến lược","Độc lập, phân tích sâu, thích xây dựng hệ thống và kế hoạch dài hạn.","Kỹ sư phần mềm / kiến trúc hệ thống;Nhà khoa học dữ liệu;Nhà nghiên cứu khoa học;Chuyên viên phân tích chiến lược;Kỹ sư cơ khí – điện;Chuyên viên tài chính – đầu tư;Luật sư kinh tế / sở hữu trí tuệ;Quản lý dự án công nghệ","Khoa học máy tính;Kỹ thuật;Toán – Thống kê;Kinh tế – Tài chính"],
+INTP:["Nhà tư duy","Tò mò, logic, thích tìm hiểu nguyên lý đằng sau mọi vấn đề.","Lập trình viên / kỹ sư AI;Nhà nghiên cứu (toán, vật lý);Chuyên viên phân tích dữ liệu;Kiến trúc sư phần mềm;Chuyên gia an ninh mạng;Nhà kinh tế học;Giảng viên đại học;Nhà thiết kế cơ chế game","Công nghệ thông tin;Toán ứng dụng;Vật lý;Kinh tế học"],
+ENTJ:["Nhà lãnh đạo","Quyết đoán, có tầm nhìn, giỏi tổ chức người và nguồn lực để đạt mục tiêu.","Quản lý / giám đốc điều hành;Nhà sáng lập doanh nghiệp;Chuyên viên tư vấn quản trị;Luật sư;Chuyên viên ngân hàng đầu tư;Quản lý dự án;Giám đốc kinh doanh;Kỹ sư trưởng","Quản trị kinh doanh;Kinh tế;Luật;Quản lý công nghiệp"],
+ENTP:["Nhà tranh biện","Nhanh trí, thích ý tưởng mới và thử thách cách làm cũ.","Nhà sáng lập startup;Quản lý sản phẩm (Product Manager);Chuyên viên marketing chiến lược;Luật sư tranh tụng;Chuyên viên tư vấn;Nhà báo / biên tập viên;Chuyên viên sáng tạo quảng cáo;Kỹ sư giải pháp","Quản trị kinh doanh;Marketing;Truyền thông;Công nghệ thông tin;Luật"],
+INFJ:["Người cố vấn","Sâu sắc, giàu thấu hiểu, muốn công việc mang lại ý nghĩa cho người khác.","Nhà tâm lý / chuyên viên tham vấn;Giáo viên, giảng viên;Nhân viên công tác xã hội;Biên tập viên / nhà văn;Chuyên viên phát triển nhân sự;Chuyên viên hướng nghiệp;Nhà thiết kế trải nghiệm người dùng (UX);Bác sĩ tâm thần","Tâm lý học;Sư phạm;Công tác xã hội;Ngữ văn – Báo chí"],
+INFP:["Người hòa giải","Giàu lý tưởng, sáng tạo, sống theo giá trị cá nhân.","Nhà văn / biên kịch;Nhà tâm lý trị liệu;Họa sĩ / nhà thiết kế đồ họa;Biên dịch viên;Chuyên viên tổ chức phi chính phủ;Giáo viên văn / mỹ thuật;Chuyên viên nội dung truyền thông;Chuyên viên nhân sự","Văn học;Tâm lý học;Thiết kế;Ngôn ngữ"],
+ENFJ:["Người dẫn dắt","Truyền cảm hứng, giỏi kết nối và giúp người khác phát triển.","Giáo viên, giảng viên;Chuyên viên nhân sự – đào tạo;Huấn luyện viên (coach);Quản lý tổ chức phi lợi nhuận;Chuyên viên quan hệ công chúng;Nhà ngoại giao;Chuyên viên tư vấn tuyển sinh;Quản lý sự kiện","Sư phạm;Quan hệ công chúng;Quản trị nhân lực;Quan hệ quốc tế"],
+ENFP:["Người truyền cảm hứng","Nhiệt huyết, nhiều ý tưởng, thích làm việc với con người và sự mới mẻ.","Chuyên viên marketing sáng tạo;Nhà báo / MC / biên tập viên;Nhà thiết kế;Nhà tâm lý / tham vấn;Chuyên viên tổ chức sự kiện;Giáo viên;Người sáng lập dự án xã hội;Nhà sáng tạo nội dung (content creator)","Truyền thông;Marketing;Tâm lý học;Thiết kế"],
+ISTJ:["Người trách nhiệm","Cẩn thận, đáng tin cậy, làm việc có quy trình và tôn trọng sự thật.","Kế toán / kiểm toán viên;Kỹ sư xây dựng / cơ khí;Cán bộ hành chính – công chức;Chuyên viên pháp chế;Dược sĩ;Quản lý kho vận – chuỗi cung ứng;Chuyên viên ngân hàng;Sĩ quan quân đội / công an","Kế toán – Kiểm toán;Kỹ thuật;Luật;Dược học;Quản trị hành chính"],
+ISFJ:["Người bảo vệ","Tận tâm, chu đáo, quan tâm đến nhu cầu thực tế của người khác.","Điều dưỡng;Giáo viên tiểu học / mầm non;Bác sĩ / dược sĩ;Nhân viên công tác xã hội;Chuyên viên hành chính – nhân sự;Thủ thư;Kế toán;Chuyên viên chăm sóc khách hàng","Điều dưỡng – Y khoa;Sư phạm;Công tác xã hội;Kế toán"],
+ESTJ:["Người quản lý","Thực tế, tổ chức tốt, thích điều hành và đạt kết quả rõ ràng.","Quản lý vận hành / sản xuất;Quản lý ngân hàng;Cán bộ quản lý nhà nước;Sĩ quan;Quản lý dự án xây dựng;Chuyên viên kiểm soát chất lượng;Nhân viên kinh doanh doanh nghiệp (B2B);Luật sư / thẩm phán","Quản trị kinh doanh;Quản lý công nghiệp;Luật;Xây dựng;Hành chính công"],
+ESFJ:["Người chăm sóc","Ấm áp, hòa đồng, giỏi tạo sự gắn kết và hỗ trợ mọi người.","Điều dưỡng / hộ sinh;Giáo viên;Chuyên viên nhân sự;Chuyên viên chăm sóc khách hàng;Điều phối sự kiện;Quản lý khách sạn – du lịch;Chuyên viên y tế cộng đồng;Nhân viên công tác xã hội","Điều dưỡng;Quản trị khách sạn – nhà hàng;Sư phạm;Quản trị nhân lực"],
+ISTP:["Người thợ khéo","Điềm tĩnh, thực dụng, giỏi tháo gỡ và xử lý vấn đề kỹ thuật bằng tay.","Kỹ sư cơ khí / ô tô;Kỹ thuật viên điện – điện tử;Phi công;Chuyên gia an ninh mạng;Lập trình viên hệ thống nhúng;Điều tra viên hình sự;Thợ cơ khí chính xác;Huấn luyện viên thể thao","Cơ khí;Điện – điện tử;Công nghệ ô tô;An toàn thông tin"],
+ISFP:["Người nghệ sĩ","Nhẹ nhàng, nhạy cảm với cái đẹp, thích làm việc theo cách riêng.","Nhà thiết kế đồ họa / thời trang / nội thất;Nhiếp ảnh gia;Đầu bếp;Điều dưỡng;Bác sĩ thú y;Họa sĩ;Giáo viên mỹ thuật;Chuyên viên thẩm mỹ – trang điểm","Thiết kế;Mỹ thuật;Thú y;Điều dưỡng;Công nghệ ẩm thực"],
+ESTP:["Người hành động","Năng động, thực tế, thích xử lý tình huống nhanh tại chỗ.","Nhân viên kinh doanh / môi giới;Chuyên viên marketing thực địa;Quản lý cửa hàng bán lẻ;Doanh nhân khởi nghiệp;Cảnh sát / lính cứu hỏa;Huấn luyện viên thể thao;Quản lý sự kiện;Chuyên viên giao dịch tài chính","Kinh doanh;Marketing;Thể dục thể thao;Quản trị khách sạn – nhà hàng"],
+ESFP:["Người trình diễn","Vui vẻ, hòa đồng, thích trải nghiệm và làm việc cùng mọi người.","Hướng dẫn viên du lịch;MC / diễn viên / ca sĩ;Tiếp viên hàng không;Chuyên viên tổ chức sự kiện;Nhân viên tư vấn bán hàng;Huấn luyện viên thể hình;Chuyên viên truyền thông / KOL;Giáo viên mầm non","Du lịch – Lữ hành;Nghệ thuật biểu diễn;Truyền thông;Quản trị khách sạn"]
 };
+var ORDER=["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"];
+var DIM={EI:["Hướng ngoại (E)","Hướng nội (I)"],SN:["Thực tế (S)","Trực giác (N)"],TF:["Lý trí (T)","Cảm xúc (F)"],JP:["Nguyên tắc (J)","Linh hoạt (P)"]};
+var Q=[
+["EI","Sau một tuần bận rộn, tôi nạp lại năng lượng bằng cách gặp gỡ, trò chuyện với bạn bè.","Sau một tuần bận rộn, tôi nạp lại năng lượng bằng cách ở một mình hoặc với 1–2 người thân."],
+["EI","Ở nhóm mới, tôi chủ động bắt chuyện với nhiều người.","Ở nhóm mới, tôi quan sát trước và chỉ nói khi thấy thoải mái."],
+["EI","Tôi nghĩ rõ nhất khi nói ra và trao đổi với người khác.","Tôi nghĩ rõ nhất khi tự suy nghĩ trong đầu trước khi nói."],
+["EI","Tôi thích có nhiều bạn bè và nhiều hoạt động xung quanh.","Tôi thích có ít bạn nhưng thân thiết và sâu sắc."],
+["EI","Trước đông người, tôi thấy hào hứng và dễ phát biểu.","Trước đông người, tôi thường cần chuẩn bị kỹ hoặc ngại phát biểu bất ngờ."],
+["SN","Khi học điều mới, tôi thích ví dụ cụ thể, số liệu và thực hành.","Khi học điều mới, tôi thích ý tưởng tổng quát và nguyên lý đằng sau."],
+["SN","Tôi tin vào kinh nghiệm thực tế và những gì đã được kiểm chứng.","Tôi tin vào trực giác và khả năng nhìn ra những khả năng mới."],
+["SN","Khi nghe một câu chuyện, tôi chú ý đến chi tiết và sự kiện cụ thể.","Khi nghe một câu chuyện, tôi chú ý đến ý nghĩa và thông điệp ẩn."],
+["SN","Tôi thích công việc có quy trình rõ và kết quả nhìn thấy được.","Tôi thích công việc nhiều thay đổi, được thử những điều chưa ai làm."],
+["SN","Tôi hay nghĩ về hiện tại, những việc đang diễn ra.","Tôi hay nghĩ về tương lai và những điều “nếu như…”."],
+["TF","Khi quyết định khó, tôi ưu tiên lý lẽ logic và sự công bằng.","Khi quyết định khó, tôi ưu tiên cảm xúc của mọi người và sự hòa hợp."],
+["TF","Khi bạn mắc lỗi, tôi thường góp ý thẳng vào vấn đề.","Khi bạn mắc lỗi, tôi nói nhẹ nhàng để họ không buồn."],
+["TF","Tôi tự hào hơn khi được khen là sáng suốt, hợp lý.","Tôi tự hào hơn khi được khen là tử tế, biết thấu hiểu."],
+["TF","Khi tranh luận, tôi sẵn sàng phản biện dù người khác không vui.","Khi tranh luận, tôi ngại làm mất lòng nên thường nhường."],
+["TF","Khi chọn ngành, tôi cân nhắc cơ hội, thu nhập và tính khả thi trước.","Khi chọn ngành, tôi ưu tiên điều hợp giá trị bản thân và có ý nghĩa với con người."],
+["JP","Tôi thích có kế hoạch rõ ràng và làm theo lịch.","Tôi thích linh hoạt và tùy tình hình để quyết định."],
+["JP","Với việc có hạn nộp, tôi làm xong sớm để tránh dồn sát hạn.","Với việc có hạn nộp, tôi thường có động lực hơn khi gần hạn."],
+["JP","Bàn học của tôi thường ngăn nắp, mọi thứ có chỗ của nó.","Bàn học của tôi hơi bừa nhưng tôi tự biết đồ ở đâu."],
+["JP","Tôi thích chốt quyết định sớm để yên tâm.","Tôi thích để ngỏ quyết định, chờ thêm thông tin."],
+["JP","Đi chơi, tôi thích lên lịch trình chi tiết.","Đi chơi, tôi thích đến đâu tính đến đó."]
+];
+var qa=document.getElementById("ftQuestions"),go=document.getElementById("ftGo"),out=document.getElementById("ftOut");
+Q.forEach(function(q,i){
+ var n=i+1,w=document.createElement("div");w.className="ft-q";
+ var h='<div class="fobo-question-head"><div class="fobo-question-number">'+n+'</div><div class="fobo-question-text">Chọn câu đúng với bạn hơn:</div></div><div class="ft-ab">';
+ ["a","b"].forEach(function(v,k){h+='<div><input type="radio" name="m'+n+'" id="m'+n+v+'" value="'+v+'"><label class="ft-opt" for="m'+n+v+'"><b>'+v.toUpperCase()+'</b><span>'+q[k+1]+'</span></label></div>'});
+ w.innerHTML=h+'</div>';
+ w.addEventListener("change",function(){w.classList.add("done");SFX.pick(prog())});
+ qa.appendChild(w);
+});
+function prog(){
+ var c=0;for(var i=1;i<=20;i++)if(document.querySelector('input[name="m'+i+'"]:checked'))c++;
+ document.getElementById("ftPT").textContent=c+"/20 câu";
+ document.getElementById("ftPB").style.width=(c/20*100)+"%";
+ go.disabled=c<20;return c;
+}
+function show(type,cnt){
+ var d=T[type],jobs=d[2].split(";"),maj=d[3].split(";");
+ var h='<div class="ft-top"><span>NHÓM MBTI CỦA BẠN</span><strong>'+type+'</strong><em class="nm">'+d[0]+'</em><em>'+d[1]+'</em></div>';
+ h+='<h2>Nghề nghiệp gợi ý cho nhóm '+type+'</h2><div class="ft-jobs">';
+ jobs.forEach(function(j,i){h+='<div class="ft-job'+(i<3?' top':'')+'">'+(i<3?'<small>TIÊU BIỂU</small>':'')+j+'</div>'});
+ h+='</div><h2>Ngành học liên quan</h2><div class="ft-tags">'+maj.map(function(m){return '<span>'+m+'</span>'}).join("")+'</div>';
+ if(cnt){
+  h+='<h2>Mức độ nghiêng của bạn</h2>';var alts=[];
+  Object.keys(DIM).forEach(function(k,idx){
+   var c=cnt[k],l=DIM[k],a=c[0]>c[1];
+   h+='<div class="ft-dim"><span class="'+(a?'on':'')+'">'+l[0]+' · '+c[0]+'</span><div class="ft-dbar"><i style="width:'+(c[0]/5*100)+'%"></i></div><span class="r '+(a?'':'on')+'">'+l[1]+' · '+c[1]+'</span></div>';
+   if(Math.abs(c[0]-c[1])==1){var t=type.split("");t[idx]=t[idx]==k[0]?k[1]:k[0];alts.push(t.join(""))}
+  });
+  if(alts.length){h+='<p style="margin-top:14px">Một số cặp của bạn khá cân bằng (chênh 1 câu). Bạn có thể xem thử thêm: '+alts.map(function(t){return '<button type="button" class="ft-alt" data-t="'+t+'">'+t+'</button>'}).join("")+'</p>'}
+ }
+ h+='<p class="note">MBTI chỉ mô tả sở thích, không đo năng lực và không quyết định nghề phù hợp; người thuộc nhóm nào cũng có thể thành công ở nhiều nghề. Hãy chọn 3–5 nghề bạn thấy hứng thú nhất để tìm hiểu sâu, thay vì tiếp tục mở rộng danh sách.</p>';
+ out.innerHTML=h;out.style.display="block";
+ Array.prototype.forEach.call(out.querySelectorAll(".ft-alt"),function(b){b.onclick=function(){SFX.pick(3);show(b.dataset.t)}});
+ out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+go.onclick=function(){
+ SFX.win();
+ var cnt={};
+ Object.keys(DIM).forEach(function(k,idx){
+  var a=0,b=0;
+  Q.forEach(function(q,i){if(q[0]==k){var v=document.querySelector('input[name="m'+(i+1)+'"]:checked').value;v=="a"?a++:b++}});
+  cnt[k]=[a,b];
+ });
+ var type=Object.keys(DIM).map(function(k){return cnt[k][0]>cnt[k][1]?k[0]:k[1]}).join("");
+ show(type,cnt);
+};
+document.getElementById("ftReset").onclick=function(){
+ SFX.unpick();
+ Array.prototype.forEach.call(document.querySelectorAll("#ftQuestions input"),function(i){i.checked=false});
+ Array.prototype.forEach.call(document.querySelectorAll(".ft-q"),function(q){q.classList.remove("done")});
+ out.style.display="none";prog();
+};
+var sel=document.getElementById("ftSelect");
+ORDER.forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t+" – "+T[t][0];sel.appendChild(o)});
+document.getElementById("ftKnownGo").onclick=function(){SFX.win();show(sel.value)};
+var tq=document.getElementById("tabQuiz"),tk=document.getElementById("tabKnown"),pq=document.getElementById("paneQuiz"),pk=document.getElementById("paneKnown");
+tq.onclick=function(){tq.classList.add("active");tk.classList.remove("active");pq.style.display="";pk.style.display="none";out.style.display="none"};
+tk.onclick=function(){tk.classList.add("active");tq.classList.remove("active");pk.style.display="";pq.style.display="none";out.style.display="none"};
+})();
+</script>
+<script>
+/* ĐIỀU HƯỚNG: FOBO Check và Gợi ý nghề là trang riêng, chỉ hiện khi bấm menu */
+(function(){
+ var tools=["cong-cu","chon-nghe"];
+ function route(){
+  var h=location.hash.slice(1),isTool=tools.indexOf(h)>-1;
+  document.querySelectorAll("header.hero, section").forEach(function(el){
+   var t=tools.indexOf(el.id)>-1;
+   el.style.display=isTool?(el.id===h?"":"none"):(t?"none":"");
+  });
+  if(isTool){window.scrollTo({top:0,behavior:"instant"})}
+  else if(h&&document.getElementById(h)){document.getElementById(h).scrollIntoView()}
+ }
+ window.addEventListener("hashchange",route);
+ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(route,0)});
+ route();
 })();
 </script>
 </body>
