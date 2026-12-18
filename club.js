@@ -354,3 +354,21 @@ render();
     }
   } catch (e) { setBody('<div class="clb-card"><p>Không kết nối được máy chủ. Vui lòng thử lại sau.</p></div>'); }
 })();
+const st2 = document.createElement("style");
+st2.textContent = `
+.nav-links a{white-space:nowrap}
+@media(min-width:1321px){
+.nav-links{gap:2px}
+.nav-links a{font-size:14px;padding:8px 9px}
+.nav-container{padding:13px 18px}
+.logo{font-size:19px}
+}
+@media(max-width:1320px){
+.menu-toggle{display:block}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 16px;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(31,51,84,.12);max-height:calc(100vh - 62px);overflow:auto}
+.nav-links.open{display:flex}
+.nav-links li a{display:block;padding:14px 10px;border-radius:0;border-bottom:1px solid #edf1f6;font-size:16px}
+.nav-links a.cta{margin-top:10px;text-align:center;border-radius:12px;border:0}
+}
+`;
+document.head.appendChild(st2);
