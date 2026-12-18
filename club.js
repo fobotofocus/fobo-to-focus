@@ -407,3 +407,14 @@ st2.textContent = `
 }
 `;
 document.head.appendChild(st2);
+const st3 = document.createElement("style");
+st3.textContent = `
+.clb-banner{max-width:640px;margin:26px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:16px;color:var(--muted);box-shadow:var(--shadow)}
+.clb-banner a{color:var(--navy);font-weight:800;text-decoration:underline}
+`;
+document.head.appendChild(st3);
+const heroActions = $(".hero-actions");
+if (heroActions) {
+  heroActions.insertAdjacentHTML("beforeend", '<a href="#clb" class="button button-secondary">Tham gia CLB</a>');
+  heroActions.insertAdjacentHTML("afterend", '<div class="clb-banner">🎓 Câu lạc bộ <b>FOBO to Focus</b> đang mở đăng ký. Chỉ cần Gmail để xem bài đăng, hình ảnh và bình luận. <a href="#clb">Tham gia ngay →</a></div>');
+}
