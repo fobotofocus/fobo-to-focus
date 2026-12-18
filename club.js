@@ -15,7 +15,7 @@ const GMAIL = /^[a-z0-9._+-]+@gmail\.com$/;
 const LEVELS = ["Rất thấp", "Thấp", "Trung bình", "Khá cao", "Cao"];
 const TYPES = ["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"];
 
-let A = {}, auth, db, isAdmin = false, member = null, ready = null;
+let A = {}, auth, db, isAdmin = false, member = null, ready = null, feedUnsubs = [];
 try { member = localStorage.getItem("ftf_member"); } catch (e) {}
 
 const st = document.createElement("style");
@@ -57,6 +57,7 @@ st.textContent = `
 .clb-cmt{border-bottom:1px solid var(--line);padding:10px 0;font-size:16px}
 .clb-cmt small{color:var(--muted);margin-left:8px}
 .clb-x{float:right;margin-bottom:10px}
+.clb-pc{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 `;
 document.head.appendChild(st);
 
@@ -161,9 +162,39 @@ function render() {
   };
 }
 
+function mountPostComments(el, pid) {
+  const wrap = document.createElement("div");
+  wrap.className = "clb-pc";
+  const canCmt = isAdmin || !!member;
+  wrap.innerHTML = "<b>Bình luận</b><div class='pc-list'></div>" + (canCmt ? '<textarea class="clb-ta pc-t" maxlength="500" placeholder="Viết bình luận…" style="min-height:70px"></textarea><button type="button" class="button clb-small pc-s">Gửi bình luận</button>' : '<p class="clb-hint">Đăng ký CLB để bình luận.</p>');
+  el.appendChild(wrap);
+  const list = wrap.querySelector(".pc-list"), cref = A.collection(db, "posts", pid, "comments");
+  feedUnsubs.push(A.onSnapshot(A.query(cref, A.orderBy("ts", "asc"), A.limit(100)), snap => {
+    list.innerHTML = snap.empty ? '<p class="clb-hint">Chưa có bình luận.</p>' : "";
+    snap.forEach(c => {
+      const d = c.data(), row = document.createElement("div");
+      row.className = "clb-cmt";
+      row.innerHTML = "<b>" + esc(d.name) + "</b><small>" + esc(when(d.ts)) + "</small>" + (isAdmin ? ' <button type="button" class="button clb-small clb-del">Xóa</button>' : "") + "<br>" + esc(d.text);
+      const b = row.querySelector(".clb-del");
+      if (b) b.onclick = () => A.deleteDoc(c.ref);
+      list.appendChild(row);
+    });
+  }, () => {}));
+  const send = wrap.querySelector(".pc-s");
+  if (send) send.onclick = async () => {
+    const ta = wrap.querySelector(".pc-t"), t = ta.value.trim();
+    if (!t) return;
+    send.disabled = true;
+    try { await A.addDoc(cref, { name: isAdmin ? "Admin" : nick(member), text: t.slice(0, 500), ts: A.serverTimestamp() }); ta.value = ""; }
+    catch (e) { alert("Không gửi được bình luận."); }
+    send.disabled = false;
+  };
+}
+
 async function loadFeed() {
   const box = $("#clbFeed");
   if (!box) return;
+  feedUnsubs.forEach(f => f()); feedUnsubs = [];
   box.innerHTML = '<div class="clb-card"><p>Đang tải bài đăng…</p></div>';
   try {
     await ready;
@@ -176,11 +207,12 @@ async function loadFeed() {
       el.className = "clb-post";
       el.innerHTML = '<div class="clb-meta"><span>' + esc(when(p.ts)) + "</span>" + (isAdmin ? '<button type="button" class="button clb-small clb-del">Xóa bài</button>' : "") + "</div>" +
         '<div class="clb-text">' + esc(p.text || "") + "</div>" +
-        (th.length ? '<div class="clb-grid">' + th.map((s, i) => '<img src="' + s + '" alt="Ảnh ' + (i + 1) + '" data-i="' + i + '">').join("") + '</div><p class="clb-hint">Bấm vào ảnh để xem lớn và bình luận.</p>' : "");
+        (th.length ? '<div class="clb-grid">' + th.map((s, i) => '<img src="' + s + '" alt="Ảnh ' + (i + 1) + '" data-i="' + i + '">').join("") + '</div><p class="clb-hint">Bấm vào ảnh để xem lớn và bình luận riêng cho ảnh.</p>' : "");
       el.querySelectorAll("img").forEach(im => im.onclick = () => openPhoto(d.id, ids[+im.dataset.i]));
       const del = el.querySelector(".clb-del");
       if (del) del.onclick = async () => { if (confirm("Xóa bài đăng này cùng ảnh và bình luận?")) { await delPost(d.id, ids); loadFeed(); } };
       box.appendChild(el);
+      mountPostComments(el, d.id);
     });
   } catch (e) { box.innerHTML = '<div class="clb-card"><p>Không tải được bài đăng. Vui lòng thử lại sau.</p></div>'; }
 }
@@ -227,6 +259,8 @@ async function openPhoto(pid, phid) {
 }
 
 async function delPost(pid, ids) {
+  const pcs = await A.getDocs(A.collection(db, "posts", pid, "comments"));
+  for (const c of pcs.docs) await A.deleteDoc(c.ref);
   for (const phid of ids) {
     const cs = await A.getDocs(A.collection(db, "posts", pid, "photos", phid, "comments"));
     for (const c of cs.docs) await A.deleteDoc(c.ref);
@@ -354,6 +388,7 @@ render();
     }
   } catch (e) { setBody('<div class="clb-card"><p>Không kết nối được máy chủ. Vui lòng thử lại sau.</p></div>'); }
 })();
+
 const st2 = document.createElement("style");
 st2.textContent = `
 .nav-links a{white-space:nowrap}
