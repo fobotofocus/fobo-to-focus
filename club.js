@@ -418,3 +418,21 @@ if (heroActions) {
   heroActions.insertAdjacentHTML("beforeend", '<a href="#clb" class="button button-secondary">Tham gia CLB</a>');
   heroActions.insertAdjacentHTML("afterend", '<div class="clb-banner">🎓 Câu lạc bộ <b>FOBO to Focus</b> đang mở đăng ký. Chỉ cần Gmail để xem bài đăng, hình ảnh và bình luận. <a href="#clb">Tham gia ngay →</a></div>');
 }
+const st4 = document.createElement("style");
+st4.textContent = `
+.hero{min-height:auto!important;padding:96px 24px 56px!important;place-items:start center!important}
+.hero-content{display:flex;flex-direction:column;align-items:center}
+.hero-content>.clb-banner{order:-1;margin:0 auto 18px;width:100%}
+.hero h1{margin:16px 0 12px}
+.hero-actions{margin-top:24px}
+.hero-stats{margin-top:30px}
+@media(max-width:760px){
+.hero{padding:74px 16px 44px!important}
+.hero-content>.clb-banner{padding:11px 14px;font-size:14.5px;margin-bottom:14px;border-radius:14px}
+.hero h1{margin:12px 0 10px}
+.hero-description{font-size:15.5px}
+.hero-actions{margin-top:18px;gap:10px}
+.hero-stats{margin-top:22px}
+}
+`;
+document.head.appendChild(st4);
